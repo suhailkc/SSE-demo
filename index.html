@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSE Demo</title>
+</head>
+<body>
+  <h2>🔄 SSE (Server-Sent Events) - Demo</h2>
+  <pre id="messages"></pre>
+
+  <script>
+    // Connect to the SSE endpoint
+    const eventSource = new EventSource('/events');
+
+    // Whenever server sends data, display it
+    eventSource.onmessage = (event) => {
+      const messages = document.getElementById('messages')
+      messages.textContent += event.data + '\n';
+    };
+
+    // Handle errors
+    eventSource.onerror = () => {
+      console.error("Connection lost. Trying to reconnect...");
+    }
+  </script>
+</body>
+</html>
